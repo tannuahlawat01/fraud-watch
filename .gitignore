@@ -1,0 +1,24 @@
+# data
+*.csv
+data/
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# secrets
+.env
+
+# models
+*.pkl
+models/
+
+# frontend
+node_modules/
+dist/
+
+# os and editor
+.DS_Store
+.vscode/
