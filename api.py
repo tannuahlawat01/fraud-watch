@@ -76,4 +76,5 @@ def score(x: Txn):
 def alerts():
     with psycopg.connect(DB, row_factory=dict_row) as con:
         return con.execute(
-            "SELECT * FROM txns WHERE level
+            "SELECT * FROM txns WHERE level <> 'ok' ORDER BY id DESC LIMIT 50"
+        ).fetchall()
