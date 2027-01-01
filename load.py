@@ -13,7 +13,7 @@ CREATE TABLE receivers (name TEXT PRIMARY KEY, n INT NOT NULL);
 CREATE TABLE txns (
     id SERIAL PRIMARY KEY,
     step INT, type TEXT, amount NUMERIC(18,2), name_dest TEXT,
-    risk REAL, level TEXT,
+    risk REAL, level TEXT, why TEXT,
     created_at TIMESTAMPTZ DEFAULT now()
 );
 """

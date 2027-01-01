@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const css = `
   body { margin: 0; font-family: system-ui, sans-serif; }
-  main { max-width: 900px; margin: auto; padding: 16px; }
+  main { max-width: 1100px; margin: auto; padding: 16px; }
   .wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 8px; border-bottom: 1px solid #8884; text-align: left; }
@@ -44,7 +44,7 @@ export default function App() {
           <thead>
             <tr>
               <th>ID</th><th>Level</th><th>Type</th><th>Amount</th>
-              <th>Receiver</th><th>Risk score</th><th>Step</th>
+              <th>Receiver</th><th>Risk score</th><th>Why</th><th>Step</th>
             </tr>
           </thead>
           <tbody>
@@ -56,6 +56,7 @@ export default function App() {
                 <td>{r.amount.toLocaleString('en-IN')}</td>
                 <td>{r.name_dest}</td>
                 <td>{r.risk.toFixed(4)}</td>
+                <td>{r.why || '-'}</td>
                 <td>{r.step}</td>
               </tr>
             ))}

@@ -1,16 +1,18 @@
 import json
 import os
+import secrets
 from typing import Literal
 
 import pandas as pd
 import psycopg
 import xgboost as xgb
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="fraud-watch-db")
 DB = os.environ["DB_URL"]
+KEY = os.getenv("API_KEY")  # set on the server; unset locally
 
 m = xgb.XGBClassifier()
 m.load_model("models/xgb.json")
@@ -41,7 +43,10 @@ def explain(row):
 
 
 @app.post("/score")
-def score(x: Txn):
+def score(x: Txn, x_key: str = Header("")):
+    if KEY and not secrets.compare_digest(x_key.encode(), KEY.encode()):
+        raise HTTPException(401, "bad key")
+
     if x.type not in ("TRANSFER", "CASH_OUT"):
         return {"risk": None, "level": "not_scored"}
 
