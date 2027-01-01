@@ -1,5 +1,5 @@
 # fraud-watch
-
+![Alerts dashboard](docs/dashboard.png.png)
 Scores mobile money transactions for fraud risk and lists alerts on a dashboard.
 
 **Stack:** XGBoost, FastAPI, PostgreSQL, React
