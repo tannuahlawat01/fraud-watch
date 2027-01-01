@@ -7,13 +7,13 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+.pytest_cache/
 
 # secrets
 .env
 
 # models
 *.pkl
-models/
 
 # frontend
 node_modules/
