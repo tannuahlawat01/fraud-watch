@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/alerts",
+      "destination": "https://fraud-watch-yzki.onrender.com/alerts"
+    }
+  ]
+}
